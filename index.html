@@ -29,6 +29,8 @@
       --table-stripe: #f9fafb;
       --btn-bg: #f1f5f9;
       --btn-text: #1e293b;
+      --hl-bg: #fef08a;
+      --hl-text: #111827;
       --shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
     }
 
@@ -50,6 +52,8 @@
       --table-stripe: #243247;
       --btn-bg: #263449;
       --btn-text: #f1f5f9;
+      --hl-bg: #ca8a04;
+      --hl-text: #ffffff;
       --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
     }
 
@@ -60,6 +64,16 @@
     body.lang-fa { font-family: 'Vazirmatn', Tahoma, Arial, sans-serif; line-height: 1.9; }
     body.lang-en { font-family: 'Open Sans', 'Segoe UI', Arial, sans-serif; line-height: 1.72; }
     body.lang-en h1, body.lang-en h2, body.lang-en h3, body.lang-en .brand-text { font-family: 'Nunito', 'Open Sans', sans-serif; }
+
+    /* هایلایت نتایج جستجو */
+    mark.search-hl {
+      background: var(--hl-bg);
+      color: var(--hl-text);
+      padding: 0 3px;
+      border-radius: 3px;
+      font-weight: 700;
+      scroll-margin-top: 120px;
+    }
 
     .svg-icon {
       width: 16px; height: 16px; stroke: currentColor; fill: none;
@@ -101,6 +115,11 @@
       flex: 1; min-width: 0; border: none; background: transparent; color: var(--text-main);
       padding: 6px 10px; font-family: inherit; font-size: 0.86rem; outline: none;
     }
+    .search-clear-btn {
+      display: none; background: transparent; border: none; color: var(--text-muted);
+      padding: 4px 6px; cursor: pointer; align-items: center; justify-content: center;
+    }
+    .search-clear-btn.show { display: inline-flex; }
     .search-icon {
       background: var(--tp-green); color: #fff; border-radius: 50%; width: 28px; height: 28px;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
@@ -123,7 +142,7 @@
     }
     .mobile-search-inner input {
       flex: 1; min-width: 0; border: none; background: transparent; color: var(--text-main);
-      padding: 7px 4px; font-family: inherit; font-size: 16px; outline: none; /* 16px برای جلوگیری از زوم خودکار iOS */
+      padding: 7px 4px; font-family: inherit; font-size: 16px; outline: none;
     }
     .mobile-search-close {
       background: transparent; border: none; color: var(--text-muted); padding: 6px; cursor: pointer; display: inline-flex;
@@ -159,14 +178,9 @@
 
     .layout { display: flex; max-width: 1540px; margin: 0 auto; min-height: calc(100vh - 102px); width: 100%; }
 
-    /* پس‌زمینه تیره پشت منوی موبایل */
     #sidebarBackdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(2px);
-      z-index: 1550;
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px); z-index: 1550;
     }
     #sidebarBackdrop.open { display: block; }
 
@@ -199,14 +213,8 @@
     }
 
     .sidebar-search-box {
-      display: none;
-      margin: 0 12px 10px;
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      background: var(--bg-body);
-      padding: 4px 10px;
-      align-items: center;
-      gap: 6px;
+      display: none; margin: 0 12px 10px; border: 1px solid var(--border-color);
+      border-radius: 8px; background: var(--bg-body); padding: 4px 10px; align-items: center; gap: 6px;
     }
     .sidebar-search-box input {
       flex: 1; min-width: 0; border: none; background: transparent; color: var(--text-main);
@@ -315,23 +323,10 @@
 
     footer { text-align: center; padding: 22px 12px; font-size: 0.82rem; color: var(--text-muted); line-height: 1.7; }
 
-    /* دکمه شناور بازگشت به بالا */
     #scrollTopBtn {
-      display: none;
-      position: fixed;
-      bottom: 20px;
-      inset-inline-end: 18px;
-      z-index: 1050;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: var(--tp-green);
-      color: #fff;
-      border: none;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.25);
-      cursor: pointer;
-      align-items: center;
-      justify-content: center;
+      display: none; position: fixed; bottom: 20px; inset-inline-end: 18px; z-index: 1050;
+      width: 42px; height: 42px; border-radius: 50%; background: var(--tp-green); color: #fff;
+      border: none; box-shadow: 0 3px 10px rgba(0,0,0,0.25); cursor: pointer; align-items: center; justify-content: center;
     }
     #scrollTopBtn.show { display: inline-flex; }
 
@@ -341,14 +336,12 @@
     }
     #lightbox img { max-width: 96%; max-height: 90dvh; border-radius: 8px; background: #fff; padding: 6px; }
 
-    /* تبلت */
     @media (max-width: 1180px) { aside.toc-side { display: none; } }
 
-    /* موبایل و صفحات کوچک (بهینه‌سازی کامل) */
     @media (max-width: 860px) {
       header.top-nav { padding: 6px 10px; min-height: 56px; gap: 6px; }
       .menu-toggle { display: inline-flex; padding: 7px 9px; font-size: 0.8rem; }
-      .search-wrap { display: none; } /* در موبایل با دکمه جستجو باز می‌شود */
+      .search-wrap { display: none; }
       .mobile-search-btn { display: inline-flex; }
       .sidebar-search-box { display: flex; }
       .sidebar-close-btn { display: inline-flex; }
@@ -359,18 +352,10 @@
       .lang-pill { padding: 6px 10px; font-size: 0.78rem; }
       .icon-btn { padding: 6px 8px; }
 
-      /* منوی کشویی تمام‌صفحه/تمام‌ارتفاع از کناره */
       aside.sidebar {
-        position: fixed;
-        top: 0;
-        bottom: 0;
-        height: 100dvh;
-        width: min(86vw, 320px);
-        inset-inline-start: -100%;
-        z-index: 1600;
-        transition: inset-inline-start 0.25s ease;
-        box-shadow: 0 4px 24px rgba(0,0,0,0.35);
-        padding-top: 12px;
+        position: fixed; top: 0; bottom: 0; height: 100dvh; width: min(86vw, 320px);
+        inset-inline-start: -100%; z-index: 1600; transition: inset-inline-start 0.25s ease;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.35); padding-top: 12px;
       }
       aside.sidebar.open { inset-inline-start: 0; }
 
@@ -381,7 +366,6 @@
       .chapter-alt-sub { font-size: 0.8rem; padding-bottom: 10px; margin-bottom: 14px; }
       .article-body h2 { font-size: 1.12rem; margin: 20px 0 8px; }
       .article-body h3 { font-size: 1.0rem; margin: 14px 0 6px; }
-      /* تراز طبیعی به‌جای justify در موبایل برای جلوگیری از فاصله‌های خالی بین کلمات */
       .article-body p { text-align: start; font-size: 0.93rem; line-height: 1.85; }
       .article-body li { font-size: 0.92rem; line-height: 1.8; }
 
@@ -395,7 +379,6 @@
       figure.img-wrap { padding: 8px; margin: 14px 0; }
     }
 
-    /* گوشی‌های خیلی باریک (زیر 380px) */
     @media (max-width: 380px) {
       .brand-text { display: none; }
       .menu-toggle span { display: none; }
@@ -419,7 +402,10 @@
     </div>
 
     <div class="search-wrap">
-      <input type="text" id="searchInput" placeholder="جستجو در سرفصل‌ها و مطالب..." oninput="syncSearch(this.value)" />
+      <input type="text" id="searchInput" placeholder="جستجو در سرفصل‌ها و مطالب..." oninput="syncSearch(this.value, true)" />
+      <button class="search-clear-btn" id="desktopSearchClear" onclick="syncSearch('', true)" aria-label="پاک کردن جستجو">
+        <svg class="svg-icon" style="width:14px;height:14px;" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
       <div class="search-icon" aria-hidden="true">
         <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
       </div>
@@ -433,11 +419,10 @@
     </div>
   </header>
 
-  <!-- نوار جستجوی کشویی مخصوص موبایل -->
   <div class="mobile-search-bar" id="mobileSearchBar">
     <div class="mobile-search-inner">
       <svg class="svg-icon" style="color:var(--tp-green);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      <input type="text" id="mobileSearchInput" placeholder="جستجو در سرفصل‌ها..." oninput="syncSearch(this.value); openSidebarIfSearching(this.value);" />
+      <input type="text" id="mobileSearchInput" placeholder="جستجو در سرفصل‌ها..." oninput="syncSearch(this.value, true); openSidebarIfSearching(this.value);" />
       <button class="mobile-search-close" onclick="toggleMobileSearch(false)" aria-label="بستن">
         <svg class="svg-icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
@@ -466,10 +451,9 @@
         </div>
       </div>
 
-      <!-- جستجوی سریع داخل خود منوی موبایل -->
       <div class="sidebar-search-box">
         <svg class="svg-icon" style="color:var(--text-muted);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="text" id="sidebarSearchInput" placeholder="فیلتر سرفصل‌ها..." oninput="syncSearch(this.value)" />
+        <input type="text" id="sidebarSearchInput" placeholder="فیلتر سرفصل‌ها..." oninput="syncSearch(this.value, true)" />
       </div>
 
       <div id="navContainer"></div>
@@ -558,14 +542,43 @@
         .replace(/"/g, "&quot;");
     }
 
-    function syncSearch(val) {
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\]/g, "\$&");
+    }
+
+    // هایلایت ایمن عبارت جستجوشده داخل متن
+    function highlightHtml(text, query) {
+      const safeText = escapeHtml(text || "");
+      const q = (query || "").trim();
+      if (q.length < 2) return safeText;
+      const re = new RegExp(`(${escapeRegExp(escapeHtml(q))})`, "gi");
+      return safeText.replace(re, '<mark class="search-hl">$1</mark>');
+    }
+
+    // جستجوی کامل در تمام بلوک‌ها: پاراگراف، تیتر، نقل‌قول، کد، لیست‌های بولت‌دار و جدول‌ها
+    function blocksContain(blocks, q) {
+      if (!blocks || !q) return false;
+      return blocks.some(b => {
+        if (b.text && b.text.toLowerCase().includes(q)) return true;
+        if (b.items && b.items.some(it => String(it).toLowerCase().includes(q))) return true;
+        if (b.rows && b.rows.some(row => row.some(cell => String(cell).toLowerCase().includes(q)))) return true;
+        return false;
+      });
+    }
+
+    function syncSearch(val, refreshHighlights = false) {
       currentSearch = val;
       const ids = ["searchInput", "mobileSearchInput", "sidebarSearchInput"];
       ids.forEach(id => {
         const el = document.getElementById(id);
         if (el && el.value !== val) el.value = val;
       });
+      const clr = document.getElementById("desktopSearchClear");
+      if (clr) clr.classList.toggle("show", val.trim().length > 0);
       renderMenu(val);
+      if (refreshHighlights) {
+        renderCurrentArticleBody(false);
+      }
     }
 
     function openSidebarIfSearching(val) {
@@ -581,7 +594,7 @@
       if (open) {
         setTimeout(() => document.getElementById("mobileSearchInput").focus(), 50);
       } else if (currentSearch) {
-        syncSearch("");
+        syncSearch("", true);
       }
     }
 
@@ -639,10 +652,10 @@
       document.getElementById("menuToggleBtn").innerHTML = `${ICONS.menu}<span>${isFa ? "فهرست" : "Menu"}</span>`;
       document.getElementById("mobileSearchToggle").innerHTML = ICONS.search;
 
-      const ph = isFa ? "جستجو در سرفصل‌ها و مطالب..." : "Search topics & content...";
+      const ph = isFa ? "جستجو در سرفصل‌ها، متن، جداول و لیست‌ها..." : "Search topics, text, tables & lists...";
       document.getElementById("searchInput").placeholder = ph;
       document.getElementById("mobileSearchInput").placeholder = ph;
-      document.getElementById("sidebarSearchInput").placeholder = isFa ? "جستجو در فهرست..." : "Filter menu...";
+      document.getElementById("sidebarSearchInput").placeholder = isFa ? "جستجو در فهرست و مطالب..." : "Filter menu & content...";
 
       document.getElementById("contentLangBtn").innerHTML = `${ICONS.globe}<span>${isFa ? "EN" : "فا"}</span>`;
       document.getElementById("printBtn").innerHTML = `${ICONS.print}<span>${isFa ? "چاپ" : "Print"}</span>`;
@@ -689,8 +702,7 @@
           if (p.groupId !== g.id) return;
           const inGroupTitle = g.fa.toLowerCase().includes(q) || g.en.toLowerCase().includes(q);
           const inTitle = (p.titleFa || "").toLowerCase().includes(q) || (p.titleEn || "").toLowerCase().includes(q) || (p.navTitleFa || "").toLowerCase().includes(q);
-          const blocksToSearch = contentLang === "fa" ? p.blocksFa : p.blocksEn;
-          const inBody = q.length >= 2 && (blocksToSearch || []).some(b => (b.text && b.text.toLowerCase().includes(q)));
+          const inBody = q.length >= 2 && (blocksContain(p.blocksFa, q) || blocksContain(p.blocksEn, q));
           if (!q || inGroupTitle || inTitle || inBody) {
             groupPages.push({ page: p, idx });
           }
@@ -733,9 +745,10 @@
           const label = menuLang === "fa" ? page.navTitleFa : page.navTitleEn;
           li.innerHTML = `<span class="nav-bullet"></span><span>${escapeHtml(label)}</span>`;
           li.onclick = () => {
-            loadPage(idx);
+            loadPage(idx, true);
             closeSidebar();
-            toggleMobileSearch(false);
+            const mBar = document.getElementById("mobileSearchBar");
+            if (mBar) mBar.classList.remove("open");
           };
           ul.appendChild(li);
         });
@@ -762,25 +775,14 @@
       renderMenu(currentSearch);
     }
 
-    function loadPage(idx) {
-      if (idx < 0 || idx >= pages.length) return;
-      currentIndex = idx;
-      const p = pages[idx];
+    function renderCurrentArticleBody(scrollToFirstMatch = false) {
+      const p = pages[currentIndex];
+      if (!p) return;
       const isFa = contentLang === "fa";
+      const q = currentSearch.trim();
 
-      openGroupIds.add(p.groupId);
-
-      const gObj = groups.find(g => g.id === p.groupId);
-      document.getElementById("breadcrumb").textContent = gObj
-        ? (isFa ? `سرفصل: ${gObj.fa}` : `Section: ${gObj.en}`)
-        : "";
-
-      document.getElementById("chapterTitle").textContent = isFa ? p.titleFa : p.titleEn;
-      document.getElementById("chapterAltSub").textContent = isFa ? p.titleEn : p.titleFa;
-      document.getElementById("pageIndicator").textContent = isFa
-        ? `${idx + 1} / ${pages.length}`
-        : `${idx + 1} / ${pages.length}`;
-      document.title = isFa ? `${p.titleFa} — آموزش سیستم‌عامل` : `${p.titleEn} — Operating Systems`;
+      document.getElementById("chapterTitle").innerHTML = highlightHtml(isFa ? p.titleFa : p.titleEn, q);
+      document.getElementById("chapterAltSub").innerHTML = highlightHtml(isFa ? p.titleEn : p.titleFa, q);
 
       const body = document.getElementById("articleBody");
       const toc = document.getElementById("tocLinks");
@@ -796,7 +798,7 @@
           const el = document.createElement(b.type);
           const hid = `sec-${hCounter}`;
           el.id = hid;
-          el.textContent = b.text;
+          el.innerHTML = highlightHtml(b.text, q);
           body.appendChild(el);
           if (b.type === "h2") {
             const a = document.createElement("a");
@@ -807,18 +809,18 @@
           }
         } else if (b.type === "p") {
           const el = document.createElement("p");
-          el.textContent = b.text;
+          el.innerHTML = highlightHtml(b.text, q);
           body.appendChild(el);
         } else if (b.type === "quote") {
           const el = document.createElement("div");
           el.className = "quote-box";
-          el.textContent = b.text;
+          el.innerHTML = highlightHtml(b.text, q);
           body.appendChild(el);
         } else if (b.type === "bullet" || b.type === "number") {
           const el = document.createElement(b.type === "bullet" ? "ul" : "ol");
           (b.items || []).forEach(it => {
             const li = document.createElement("li");
-            li.textContent = it;
+            li.innerHTML = highlightHtml(it, q);
             el.appendChild(li);
           });
           body.appendChild(el);
@@ -836,7 +838,7 @@
             setTimeout(() => btn.innerHTML = copyDefault, 1500);
           };
           const pre = document.createElement("pre");
-          pre.textContent = b.text;
+          pre.innerHTML = highlightHtml(b.text, q);
           wrap.appendChild(btn);
           wrap.appendChild(pre);
           body.appendChild(wrap);
@@ -865,7 +867,7 @@
             const tr = document.createElement("tr");
             row.forEach(cell => {
               const td = document.createElement(rIdx === 0 ? "th" : "td");
-              td.textContent = cell;
+              td.innerHTML = highlightHtml(cell, q);
               tr.appendChild(td);
             });
             tbl.appendChild(tr);
@@ -879,13 +881,45 @@
         toc.innerHTML = `<div style="font-size:0.8rem;color:var(--text-muted);">${isFa ? "زیرتیتر ندارد" : "No subheadings"}</div>`;
       }
 
+      if (scrollToFirstMatch && q.length >= 2) {
+        const firstMark = document.querySelector(".article-card mark.search-hl");
+        if (firstMark) {
+          setTimeout(() => {
+            firstMark.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 80);
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function loadPage(idx, fromSearchClick = false) {
+      if (idx < 0 || idx >= pages.length) return;
+      currentIndex = idx;
+      const p = pages[idx];
+      const isFa = contentLang === "fa";
+
+      openGroupIds.add(p.groupId);
+
+      const gObj = groups.find(g => g.id === p.groupId);
+      document.getElementById("breadcrumb").textContent = gObj
+        ? (isFa ? `سرفصل: ${gObj.fa}` : `Section: ${gObj.en}`)
+        : "";
+
+      document.getElementById("pageIndicator").textContent = `${idx + 1} / ${pages.length}`;
+      document.title = isFa ? `${p.titleFa} — آموزش سیستم‌عامل` : `${p.titleEn} — Operating Systems`;
+
+      const scrolledToMatch = renderCurrentArticleBody(fromSearchClick);
+
       document.getElementById("prevTop").disabled = idx === 0;
       document.getElementById("prevBottom").disabled = idx === 0;
       document.getElementById("nextTop").disabled = idx === pages.length - 1;
       document.getElementById("nextBottom").disabled = idx === pages.length - 1;
 
       try { window.location.hash = p.slug; } catch (e) {}
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (!scrolledToMatch) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
       renderSubBar();
       renderMenu(currentSearch);
     }
@@ -896,7 +930,7 @@
       safeSet("os_content_lang", contentLang);
       safeSet("os_menu_lang", menuLang);
       updateChromeUI();
-      loadPage(currentIndex);
+      loadPage(currentIndex, Boolean(currentSearch.trim()));
     }
 
     function toggleMenuLang() {
