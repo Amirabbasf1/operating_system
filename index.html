@@ -65,7 +65,6 @@
     body.lang-en { font-family: 'Open Sans', 'Segoe UI', Arial, sans-serif; line-height: 1.72; }
     body.lang-en h1, body.lang-en h2, body.lang-en h3, body.lang-en .brand-text { font-family: 'Nunito', 'Open Sans', sans-serif; }
 
-    /* هایلایت نتایج جستجو */
     mark.search-hl {
       background: var(--hl-bg);
       color: var(--hl-text);
@@ -83,7 +82,6 @@
 
     #progressBar { position: fixed; top: 0; inset-inline-start: 0; height: 3px; background: var(--tp-green); width: 0%; z-index: 1700; }
 
-    /* هدر اصلی */
     header.top-nav {
       position: sticky; top: 0; z-index: 1100; background: var(--bg-header);
       border-bottom: 1px solid var(--border-color); min-height: 60px;
@@ -105,7 +103,6 @@
       padding: 8px 10px; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.84rem; font-weight: 700; min-height: 38px; flex-shrink: 0;
     }
 
-    /* جستجو در دسکتاپ */
     .search-wrap {
       flex: 1; max-width: 440px; display: flex; align-items: center;
       border: 1px solid var(--border-color); border-radius: 24px; background: var(--bg-body); padding: 3px 6px;
@@ -125,15 +122,9 @@
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
 
-    /* نوار جستجوی کشویی مخصوص موبایل */
     .mobile-search-bar {
-      display: none;
-      background: var(--bg-header);
-      border-bottom: 1px solid var(--border-color);
-      padding: 8px 12px;
-      position: sticky;
-      top: 56px;
-      z-index: 1090;
+      display: none; background: var(--bg-header); border-bottom: 1px solid var(--border-color);
+      padding: 8px 12px; position: sticky; top: 56px; z-index: 1090;
     }
     .mobile-search-bar.open { display: block; }
     .mobile-search-inner {
@@ -163,7 +154,6 @@
     }
     .icon-btn:hover { border-color: var(--tp-green); color: var(--tp-green); }
 
-    /* نوار دسترسی سریع سرفصل‌ها */
     nav.sub-bar {
       background: var(--tp-subbar); color: #e2e8f0; padding: 0 12px; height: 42px;
       display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none;
@@ -543,19 +533,27 @@
     }
 
     function escapeRegExp(str) {
-      return str.replace(/[.*+?^${}()|[\]\]/g, "\$&");
+      const specials = ".*+?^${}()|[]\\";
+      let out = "";
+      for (let i = 0; i < str.length; i++) {
+        const ch = str[i];
+        out += specials.indexOf(ch) !== -1 ? ("\\" + ch) : ch;
+      }
+      return out;
     }
 
-    // هایلایت ایمن عبارت جستجوشده داخل متن
     function highlightHtml(text, query) {
       const safeText = escapeHtml(text || "");
       const q = (query || "").trim();
       if (q.length < 2) return safeText;
-      const re = new RegExp(`(${escapeRegExp(escapeHtml(q))})`, "gi");
-      return safeText.replace(re, '<mark class="search-hl">$1</mark>');
+      try {
+        const re = new RegExp("(" + escapeRegExp(escapeHtml(q)) + ")", "gi");
+        return safeText.replace(re, '<mark class="search-hl">$1</mark>');
+      } catch (e) {
+        return safeText;
+      }
     }
 
-    // جستجوی کامل در تمام بلوک‌ها: پاراگراف، تیتر، نقل‌قول، کد، لیست‌های بولت‌دار و جدول‌ها
     function blocksContain(blocks, q) {
       if (!blocks || !q) return false;
       return blocks.some(b => {
@@ -777,7 +775,7 @@
 
     function renderCurrentArticleBody(scrollToFirstMatch = false) {
       const p = pages[currentIndex];
-      if (!p) return;
+      if (!p) return false;
       const isFa = contentLang === "fa";
       const q = currentSearch.trim();
 
